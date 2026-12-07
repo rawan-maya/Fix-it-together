@@ -1,738 +1,947 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>R & M - Our Unsaid Words</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R & M - Our Unsaid Words</title>
 
-    body {
-      background-color: #ffd1dc;
-      display: flex;
-      justify-content: center;
-      padding: 20px 12px 36px;
-      min-height: 100vh;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
 
-    .card {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 20px;
-      max-width: 420px;
-      width: 100%;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      text-align: center;
-    }
+body {
+  background: #ffd1dc;
+  display: flex;
+  justify-content: center;
+  padding: 20px 12px 36px;
+  min-height: 100vh;
+}
 
-    .small-banner {
-      background-color: #ffe4e8;
-      color: #e65c82;
-      padding: 6px 16px;
-      border-radius: 20px;
-      display: inline-block;
-      font-weight: bold;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(0,0,0,.05);
+  text-align: center;
+}
 
-    .status-container {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 16px;
-      align-items: center;
-    }
+.small-banner {
+  background: #ffe4e8;
+  color: #e65c82;
+  padding: 6px 16px;
+  border-radius: 20px;
+  display: inline-block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
 
-    .status-badge {
-      border: 1px solid #ffccd5;
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      color: #4a4a4a;
-      width: 90%;
-      display: flex;
-      justify-content: space-between;
-    }
+.status-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  align-items: center;
+}
 
-    .status-value {
-      font-weight: bold;
-      color: #d81b60;
-    }
+.status-badge {
+  border: 1px solid #ffccd5;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #4a4a4a;
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+}
 
-    h1 {
-      color: #ff4d6d;
-      font-size: 24px;
-      margin: 8px 0;
-    }
+.status-value {
+  font-weight: bold;
+  color: #d81b60;
+}
 
-    p.subtitle {
-      color: #666;
-      font-size: 13px;
-      line-height: 1.4;
-      margin-bottom: 16px;
-    }
+h1 {
+  color: #ff4d6d;
+  font-size: 24px;
+  margin: 8px 0;
+}
 
-    .section-title {
-      color: #ff4d6d;
-      font-size: 14px;
-      font-weight: bold;
-      text-align: left;
-      margin: 14px 0 8px 0;
-    }
+p.subtitle {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
 
-    .btn-group {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+.section-title {
+  color: #ff4d6d;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: left;
+  margin: 14px 0 8px;
+}
 
-    .btn {
-      flex: 1;
-      padding: 8px 4px;
-      border: 1px solid #ffccd5;
-      background: white;
-      border-radius: 15px;
-      color: #333;
-      cursor: pointer;
-      font-size: 12.5px;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
+.btn-group {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
 
-    .btn:hover, .btn.active {
-      background-color: #ffccd5;
-      color: #ff4d6d;
-      font-weight: bold;
-    }
+.btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: 1px solid #ffccd5;
+  background: white;
+  border-radius: 15px;
+  color: #333;
+  cursor: pointer;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
 
-    .custom-status-row {
-      display: none;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+.btn:hover, .btn.active {
+  background: #ffccd5;
+  color: #ff4d6d;
+  font-weight: bold;
+}
 
-    .custom-status-row.open {
-      display: flex;
-    }
+.custom-status-row {
+  display: none;
+  gap: 6px;
+  margin-bottom: 12px;
+}
 
-    .custom-status-input {
-      flex: 1;
-      border: 1px solid #ffccd5;
-      border-radius: 12px;
-      padding: 7px 10px;
-      font-size: 13px;
-      color: #333;
-      outline: none;
-    }
+.custom-status-row.open {
+  display: flex;
+}
 
-    .custom-status-input:focus {
-      border-color: #ff4d6d;
-    }
+.custom-status-input {
+  flex: 1;
+  border: 1px solid #ffccd5;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #333;
+  outline: none;
+  min-width: 0;
+}
 
-    .custom-status-save {
-      background: #ff4d6d;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.custom-status-input:focus,
+textarea:focus {
+  border-color: #ff4d6d;
+}
 
-    textarea {
-      width: 100%;
-      height: 90px;
-      border: 1px solid #ffccd5;
-      border-radius: 12px;
-      padding: 10px;
-      box-sizing: border-box;
-      resize: none;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
+.custom-status-save {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    textarea:focus {
-      border-color: #ff4d6d;
-    }
+textarea {
+  width: 100%;
+  height: 90px;
+  border: 1px solid #ffccd5;
+  border-radius: 12px;
+  padding: 10px;
+  resize: none;
+  font-size: 14px;
+  outline: none;
+}
 
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-      font-size: 12px;
-      color: #888;
-    }
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #888;
+}
 
-    .submit-btn {
-      width: 100%;
-      background: #ff4d6d;
-      color: white;
-      border: none;
-      padding: 12px;
-      border-radius: 15px;
-      font-weight: bold;
-      font-size: 15px;
-      margin-top: 10px;
-      cursor: pointer;
-    }
+.submit-btn {
+  width: 100%;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 15px;
+  margin-top: 10px;
+  cursor: pointer;
+}
 
-    .submit-btn:disabled {
-      opacity: 0.6;
-    }
+.submit-btn:disabled {
+  opacity: .6;
+}
 
-    .message-feed {
-      margin-top: 16px;
-      text-align: left;
-      max-height: 300px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+.message-feed {
+  margin-top: 16px;
+  text-align: left;
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-    .secret-panel {
-      display: none;
-      margin-top: 14px;
-      background: #fff5f7;
-      border: 1px solid #ffccd5;
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: left;
-    }
+.secret-panel {
+  display: none;
+  margin-top: 14px;
+  background: #fff5f7;
+  border: 1px solid #ffccd5;
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+}
 
-    .secret-panel.open {
-      display: block;
-    }
+.secret-panel.open {
+  display: block;
+}
 
-    .secret-title {
-      font-size: 12.5px;
-      font-weight: bold;
-      color: #d81b60;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+.secret-title {
+  font-size: 12.5px;
+  font-weight: bold;
+  color: #d81b60;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .secret-err {
-      font-size: 11.5px;
-      color: #c62828;
-      margin-top: 5px;
-      min-height: 15px;
-    }
+.secret-err {
+  font-size: 11.5px;
+  color: #c62828;
+  margin-top: 5px;
+  min-height: 15px;
+}
 
-    .visit-feed {
-      margin-top: 8px;
-      max-height: 160px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+.visit-feed {
+  margin-top: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
 
-    .visit-item {
-      background: #ffffff;
-      border: 1px solid #ffccd5;
-      padding: 7px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      color: #444;
-      display: flex;
-      justify-content: space-between;
-    }
+.visit-item {
+  background: white;
+  border: 1px solid #ffccd5;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #444;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
 
-    .msg-box {
-      background: #fff5f7;
-      border: 1px solid #ffccd5;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-    }
+.visit-name {
+  color: #d81b60;
+  font-weight: bold;
+  font-size: 13px;
+}
 
-    .msg-header {
-      font-weight: bold;
-      color: #d81b60;
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+.visit-time {
+  color: #888;
+  font-size: 11px;
+}
 
-    .msg-time {
-      font-size: 11px;
-      color: #999;
-      font-weight: normal;
-    }
+.msg-box {
+  background: #fff5f7;
+  border: 1px solid #ffccd5;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+}
 
-    .msg-text {
-      color: #444;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+.msg-header {
+  font-weight: bold;
+  color: #d81b60;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .del-btn {
-      border: none;
-      background: #ffe4e8;
-      color: #d81b60;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 2px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+.msg-time {
+  font-size: 11px;
+  color: #999;
+  font-weight: normal;
+}
 
-    .empty-feed {
-      text-align: center;
-      color: #999;
-      font-size: 13px;
-      padding: 12px;
-    }
+.msg-text {
+  color: #444;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 
-    .footer {
-      margin-top: 20px;
-      font-size: 12px;
-      color: #888;
-    }
+.del-btn {
+  border: none;
+  background: #ffe4e8;
+  color: #d81b60;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+}
 
-    .secret-dot {
-      cursor: pointer;
-      user-select: none;
-      padding: 0 3px;
-      color: #c89aa4;
-    }
-  </style>
+.empty-feed {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  padding: 12px;
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #888;
+}
+
+.secret-dot {
+  cursor: pointer;
+  user-select: none;
+  padding: 0 3px;
+  color: #c89aa4;
+}
+</style>
 </head>
+
 <body>
 
 <div class="card">
-  <div class="small-banner">Rawan &amp; Maya 🩵</div>
 
-  <div class="status-container">
-    <div class="status-badge">
-      <span>Rawan Status</span>
-      <span class="status-value" id="rawan-status">[Available]</span>
+<div class="small-banner">Rawan &amp; Maya 🩵</div>
+
+<div class="status-container">
+  <div class="status-badge">
+    <span>Rawan Status</span>
+    <span class="status-value" id="rawan-status">[Available]</span>
+  </div>
+
+  <div class="status-badge">
+    <span>Maya Status</span>
+    <span class="status-value" id="maya-status">[Available]</span>
+  </div>
+</div>
+
+<h1>Our Unsaid Words 🌸</h1>
+
+<p class="subtitle">
+A safe space for things that were hard to say out loud.
+Leave a message whenever you need to.
+</p>
+
+<div class="section-title">Who are you right now?</div>
+
+<div class="btn-group">
+  <button class="btn active" id="btn-rawan" onclick="selectUser('Rawan')">I'm Rawan</button>
+  <button class="btn" id="btn-maya" onclick="selectUser('Maya')">I'm Maya</button>
+</div>
+
+<div class="section-title" id="status-label">Status for Rawan</div>
+
+<div class="btn-group">
+  <button class="btn" onclick="updateStatus('Busy')">Busy</button>
+  <button class="btn" onclick="updateStatus('On phone')">On phone</button>
+  <button class="btn" onclick="updateStatus('Asleep🤠')">Asleep</button>
+  <button class="btn" id="btn-type-status" onclick="toggleCustomStatus()">Type</button>
+</div>
+
+<div class="custom-status-row" id="custom-status-row">
+  <input type="text" class="custom-status-input" id="custom-status-input" maxlength="40" placeholder="What are you doing right now?">
+  <button class="custom-status-save" onclick="submitCustomStatus()">Set</button>
+</div>
+
+<div class="section-title">Write whatever is on your heart...</div>
+
+<textarea id="message" maxlength="782" placeholder="Write whatever is on your heart..."></textarea>
+
+<div class="meta-row">
+  <span>Shared Across Devices</span>
+  <span id="char-count">0 / 782</span>
+</div>
+
+<button class="submit-btn" id="submit-btn" onclick="sendMessage()">Leave Message 💖</button>
+
+<div class="section-title">Shared Messages</div>
+
+<div class="message-feed" id="message-feed">
+  <div class="empty-feed">Loading messages...</div>
+</div>
+
+<div class="secret-panel" id="secret-panel">
+
+  <div id="secret-auth">
+    <div class="secret-title">Password</div>
+
+    <div class="custom-status-row open">
+      <input type="password" class="custom-status-input" id="secret-pass-input" placeholder="Enter password...">
+      <button class="custom-status-save" onclick="checkSecretPass()">Open</button>
     </div>
-    <div class="status-badge">
-      <span>Maya Status</span>
-      <span class="status-value" id="maya-status">[Available]</span>
-    </div>
+
+    <div class="secret-err" id="secret-err"></div>
   </div>
 
-  <h1>Our Unsaid Words 🌸</h1>
-  <p class="subtitle">A safe space for things that were hard to say out loud. Leave a message whenever you need to.</p>
-
-  <div class="section-title">Who are you right now?</div>
-  <div class="btn-group">
-    <button class="btn active" id="btn-rawan" onclick="selectUser('Rawan')">I'm Rawan</button>
-    <button class="btn" id="btn-maya" onclick="selectUser('Maya')">I'm Maya</button>
-  </div>
-
-  <div class="section-title" id="status-label">Status for Rawan</div>
-  <div class="btn-group">
-    <button class="btn" onclick="updateStatus('Busy')">Busy</button>
-    <button class="btn" onclick="updateStatus('On phone')">On phone</button>
-    <button class="btn" onclick="updateStatus('Asleep🤠')">Asleep</button>
-    <button class="btn" id="btn-type-status" onclick="toggleCustomStatus()">Type</button>
-  </div>
-  <div class="custom-status-row" id="custom-status-row">
-    <input
-      type="text"
-      class="custom-status-input"
-      id="custom-status-input"
-      maxlength="40"
-      placeholder="What are you doing right now?"
-    >
-    <button class="custom-status-save" type="button" onclick="submitCustomStatus()">Set</button>
-  </div>
-
-  <div class="section-title">Write whatever is on your heart...</div>
-  <textarea id="message" maxlength="782" placeholder="Write whatever is on your heart..."></textarea>
-  <div class="meta-row">
-    <span>Shared Across Devices</span>
-    <span id="char-count">0 / 782</span>
-  </div>
-
-  <button class="submit-btn" id="submit-btn" onclick="sendMessage()">Leave Message 💖</button>
-
-  <div class="section-title">Shared Messages</div>
-  <div class="message-feed" id="message-feed">
-    <div class="empty-feed">Loading messages...</div>
-  </div>
-
-  <div class="secret-panel" id="secret-panel">
-    <div id="secret-auth">
-      <div class="secret-title"><span>Password</span></div>
-      <div class="custom-status-row open" style="margin-bottom:0;">
-        <input
-          type="password"
-          class="custom-status-input"
-          id="secret-pass-input"
-          placeholder="Enter password..."
-        >
-        <button class="custom-status-save" type="button" onclick="checkSecretPass()">Open</button>
-      </div>
-      <div class="secret-err" id="secret-err"></div>
+  <div id="secret-visits-view" style="display:none;">
+    <div class="secret-title">
+      <span id="visit-count-label">Visitors (0)</span>
+      <button class="del-btn" onclick="hideSecretPanel()">Hide</button>
     </div>
 
-    <div id="secret-visits-view" style="display:none;">
-      <div class="secret-title">
-        <span id="visit-count-label">Visits (0)</span>
-        <button class="del-btn" type="button" onclick="hideSecretPanel()">Hide</button>
-      </div>
-      <div class="visit-feed" id="visit-feed"></div>
-    </div>
+    <div class="visit-feed" id="visit-feed"></div>
   </div>
 
-  <div class="footer">Made by Rawan <span class="secret-dot" onclick="toggleSecretPanel()" title="">·</span></div>
+</div>
+
+<div class="footer">
+Made by Rawan <span class="secret-dot" onclick="toggleSecretPanel()">·</span>
+</div>
+
 </div>
 
 <script>
-  const SUPABASE_URL = "https://mtwnfwtvjwqxwbrzqkaf.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_-vjqX3mbnKuLQgFLFA1EcQ_WI2CWMhL";
-  const REST_ENDPOINT = `${SUPABASE_URL}/rest/v1/messages`;
-  const NAME_KEY = "our_unsaid_words_name_v1";
-  const MAX_LEN = 782;
-  const VISIT_PREFIX = "__VISIT__:";
-  const SECRET_PASS = "Zaza";
 
-  let currentUser = "Rawan";
-  let cachedMessages = [];
-  let cachedVisits = [];
-  let visitLogged = false;
-  let secretUnlocked = false;
+const SUPABASE_URL = "https://mtwnfwtvjwqxwbrzqkaf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-vjqX3mbnKuLQgFLFA1EcQ_WI2CWMhL";
 
-  const msgInput = document.getElementById('message');
-  const charCount = document.getElementById('char-count');
-  const submitBtn = document.getElementById('submit-btn');
-  const feed = document.getElementById('message-feed');
-  const visitFeed = document.getElementById('visit-feed');
-  const customStatusRow = document.getElementById('custom-status-row');
-  const customStatusInput = document.getElementById('custom-status-input');
-  const typeStatusBtn = document.getElementById('btn-type-status');
-  const secretPanel = document.getElementById('secret-panel');
-  const secretAuth = document.getElementById('secret-auth');
-  const secretVisitsView = document.getElementById('secret-visits-view');
-  const secretPassInput = document.getElementById('secret-pass-input');
-  const secretErr = document.getElementById('secret-err');
+const REST_ENDPOINT = `${SUPABASE_URL}/rest/v1/messages`;
 
-  function getHeaders(prefer = "") {
-    const h = {
-      apikey: SUPABASE_KEY,
-      Authorization: `Bearer ${SUPABASE_KEY}`,
-      "Content-Type": "application/json"
-    };
-    if (prefer) h.Prefer = prefer;
-    return h;
-  }
+const NAME_KEY = "our_unsaid_words_name_v1";
+const VISITOR_NAME_KEY = "our_unsaid_words_visitor_name";
+const MAX_LEN = 782;
+const VISIT_PREFIX = "__VISIT__:";
+const SECRET_PASS = "Zaza";
 
-  function updateStatusUI(rawanStatus = 'Available', mayaStatus = 'Available') {
-    document.getElementById('rawan-status').innerText = `[${rawanStatus}]`;
-    document.getElementById('maya-status').innerText = `[${mayaStatus}]`;
+let currentUser = "Rawan";
+let cachedMessages = [];
+let cachedVisits = [];
+let visitLogged = false;
+let secretUnlocked = false;
 
-    document.getElementById('btn-rawan').classList.toggle('active', currentUser === 'Rawan');
-    document.getElementById('btn-maya').classList.toggle('active', currentUser === 'Maya');
-    document.getElementById('status-label').innerText = `Status for ${currentUser}`;
-  }
+const msgInput = document.getElementById('message');
+const charCount = document.getElementById('char-count');
+const submitBtn = document.getElementById('submit-btn');
+const feed = document.getElementById('message-feed');
+const visitFeed = document.getElementById('visit-feed');
 
-  window.toggleSecretPanel = function() {
-    const willOpen = !secretPanel.classList.contains('open');
-    secretPanel.classList.toggle('open', willOpen);
-    if (willOpen) {
-      if (secretUnlocked) {
-        secretAuth.style.display = 'none';
-        secretVisitsView.style.display = 'block';
-        renderVisits();
-      } else {
-        secretAuth.style.display = 'block';
-        secretVisitsView.style.display = 'none';
-        secretErr.innerText = '';
-        secretPassInput.value = '';
-        secretPassInput.focus();
-      }
-    }
+const customStatusRow = document.getElementById('custom-status-row');
+const customStatusInput = document.getElementById('custom-status-input');
+const typeStatusBtn = document.getElementById('btn-type-status');
+
+const secretPanel = document.getElementById('secret-panel');
+const secretAuth = document.getElementById('secret-auth');
+const secretVisitsView = document.getElementById('secret-visits-view');
+const secretPassInput = document.getElementById('secret-pass-input');
+const secretErr = document.getElementById('secret-err');
+
+function getHeaders(prefer = "") {
+  const h = {
+    apikey: SUPABASE_KEY,
+    Authorization: `Bearer ${SUPABASE_KEY}`,
+    "Content-Type": "application/json"
   };
 
-  window.hideSecretPanel = function() {
-    secretUnlocked = false;
-    secretPanel.classList.remove('open');
-    secretAuth.style.display = 'block';
-    secretVisitsView.style.display = 'none';
-    secretPassInput.value = '';
-    secretErr.innerText = '';
-  };
+  if (prefer) h.Prefer = prefer;
+  return h;
+}
 
-  window.checkSecretPass = function() {
-    if (secretPassInput.value === SECRET_PASS) {
-      secretUnlocked = true;
-      secretPassInput.value = '';
-      secretErr.innerText = '';
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[c]);
+}
+
+function updateStatusUI(rawanStatus = 'Available', mayaStatus = 'Available') {
+
+  document.getElementById('rawan-status').innerText = `[${rawanStatus}]`;
+  document.getElementById('maya-status').innerText = `[${mayaStatus}]`;
+
+  document.getElementById('btn-rawan').classList.toggle('active', currentUser === 'Rawan');
+  document.getElementById('btn-maya').classList.toggle('active', currentUser === 'Maya');
+
+  document.getElementById('status-label').innerText = `Status for ${currentUser}`;
+}
+
+window.toggleSecretPanel = function() {
+
+  const willOpen = !secretPanel.classList.contains('open');
+  secretPanel.classList.toggle('open', willOpen);
+
+  if (willOpen) {
+    if (secretUnlocked) {
       secretAuth.style.display = 'none';
       secretVisitsView.style.display = 'block';
       renderVisits();
     } else {
-      secretErr.innerText = 'Incorrect password.';
+      secretAuth.style.display = 'block';
+      secretVisitsView.style.display = 'none';
+      secretErr.innerText = '';
+      secretPassInput.value = '';
+      secretPassInput.focus();
     }
-  };
-
-  secretPassInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      window.checkSecretPass();
-    }
-  });
-
-  window.selectUser = function(user) {
-    currentUser = user;
-    try { localStorage.setItem(NAME_KEY, currentUser); } catch {}
-    updateStatusUI();
-    renderMessages();
-  };
-
-  window.toggleCustomStatus = function() {
-    const willOpen = !customStatusRow.classList.contains('open');
-    customStatusRow.classList.toggle('open', willOpen);
-    typeStatusBtn.classList.toggle('active', willOpen);
-    if (willOpen) {
-      customStatusInput.focus();
-    }
-  };
-
-  window.submitCustomStatus = async function() {
-    const typed = customStatusInput.value.trim().replace(/:/g, '').slice(0, 40);
-    if (!typed) {
-      customStatusInput.focus();
-      return;
-    }
-    await updateStatus(typed);
-    customStatusInput.value = '';
-    customStatusRow.classList.remove('open');
-    typeStatusBtn.classList.remove('active');
-  };
-
-  customStatusInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      submitCustomStatus();
-    }
-  });
-
-  window.updateStatus = async function(status) {
-    const textToSet = (status === 'Available') ? '' : status;
-    const isStatusMsg = textToSet ? `__STATUS__:${currentUser}:${textToSet}` : `__STATUS_CLEAR__:${currentUser}`;
-
-    try {
-      await fetch(REST_ENDPOINT, {
-        method: "POST",
-        headers: getHeaders("return=minimal"),
-        body: JSON.stringify([{
-          sender_name: "SYSTEM",
-          text: isStatusMsg,
-          created_at: new Date().toISOString()
-        }])
-      });
-      await loadMessages();
-    } catch {}
-  };
-
-  async function recordVisit() {
-    if (visitLogged) return;
-    visitLogged = true;
-    const nowIso = new Date().toISOString();
-    try {
-      await fetch(REST_ENDPOINT, {
-        method: "POST",
-        headers: getHeaders("return=minimal"),
-        body: JSON.stringify([{
-          sender_name: "SYSTEM",
-          text: `${VISIT_PREFIX}${nowIso}`,
-          created_at: nowIso
-        }])
-      });
-    } catch {}
   }
+};
 
-  function formatVisitTime(isoOrDate) {
-    const d = new Date(isoOrDate);
-    if (isNaN(d.getTime())) return String(isoOrDate);
-    return d.toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  }
+window.hideSecretPanel = function() {
 
-  function renderVisits() {
-    if (!secretUnlocked) return;
-    document.getElementById('visit-count-label').innerText = `Visits (${cachedVisits.length})`;
-    if (!cachedVisits.length) {
-      visitFeed.innerHTML = `<div class="empty-feed">No visits yet.</div>`;
-      return;
-    }
+  secretUnlocked = false;
+  secretPanel.classList.remove('open');
+  secretAuth.style.display = 'block';
+  secretVisitsView.style.display = 'none';
+  secretPassInput.value = '';
+  secretErr.innerText = '';
+};
 
-    visitFeed.innerHTML = cachedVisits.map((v, idx) => {
-      const label = formatVisitTime(v.time).replace(/</g, "&lt;");
-      return `
-        <div class="visit-item">
-          <span>#${cachedVisits.length - idx}</span>
-          <span>${label}</span>
-        </div>
-      `;
-    }).join('');
-  }
+window.checkSecretPass = function() {
 
-  function canDelete(msg) {
-    const active = currentUser.toLowerCase();
-    const author = (msg.sender_name || msg.sender || "").trim().toLowerCase();
-    return Boolean(active && author && active === author);
-  }
-
-  function renderMessages() {
-    let latestRawanStatus = "Available";
-    let latestMayaStatus = "Available";
-
-    const displayList = [];
-    const visitList = [];
-
-    for (let i = cachedMessages.length - 1; i >= 0; i--) {
-      const m = cachedMessages[i];
-      const text = m.text || "";
-
-      if (text.startsWith("__STATUS__:")) {
-        const parts = text.split(":");
-        const customText = parts.slice(2).join(":");
-        const normalizedStatus = customText === "Sleep" ? "Asleep" : customText;
-        if (parts[1] === "Rawan") latestRawanStatus = normalizedStatus || "Available";
-        if (parts[1] === "Maya") latestMayaStatus = normalizedStatus || "Available";
-      } else if (text.startsWith("__STATUS_CLEAR__:")) {
-        const parts = text.split(":");
-        if (parts[1] === "Rawan") latestRawanStatus = "Available";
-        if (parts[1] === "Maya") latestMayaStatus = "Available";
-      } else if (text.startsWith(VISIT_PREFIX)) {
-        const ts = text.slice(VISIT_PREFIX.length).trim() || m.created_at;
-        visitList.unshift({ id: m.id, time: ts });
-      } else {
-        displayList.unshift(m);
-      }
-    }
-
-    cachedVisits = visitList;
-    updateStatusUI(latestRawanStatus, latestMayaStatus);
+  if (secretPassInput.value === SECRET_PASS) {
+    secretUnlocked = true;
+    secretPassInput.value = '';
+    secretErr.innerText = '';
+    secretAuth.style.display = 'none';
+    secretVisitsView.style.display = 'block';
     renderVisits();
-
-    if (!displayList.length) {
-      feed.innerHTML = `<div class="empty-feed">No messages yet.</div>`;
-      return;
-    }
-
-    feed.innerHTML = displayList.map((m) => {
-      const sender = (m.sender_name || m.sender || "Anonymous").replace(/</g, "&lt;");
-      const text = (m.text || "").replace(/</g, "&lt;");
-      const timeStr = m.created_at ? new Date(m.created_at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : (m.timestamp || "Just now");
-
-      return `
-        <div class="msg-box">
-          <div class="msg-header">
-            <span>${sender}</span>
-            <div>
-              <span class="msg-time">${timeStr}</span>
-              ${canDelete(m) ? `<button class="del-btn" onclick="deleteMessage('${m.id}')">×</button>` : ''}
-            </div>
-          </div>
-          <div class="msg-text">${text}</div>
-        </div>
-      `;
-    }).join('');
+  } else {
+    secretErr.innerText = 'Incorrect password.';
   }
+};
 
-  async function loadMessages() {
-    try {
-      const res = await fetch(`${REST_ENDPOINT}?select=id,sender_name,text,created_at&order=created_at.desc`, {
-        headers: getHeaders()
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) {
-          cachedMessages = data;
-          renderMessages();
-        }
-      }
-    } catch {
-      if (!cachedMessages.length) {
-        feed.innerHTML = `<div class="empty-feed">No messages yet.</div>`;
-      }
-    }
+secretPassInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    checkSecretPass();
   }
+});
 
-  window.sendMessage = async function() {
-    const text = msgInput.value.trim().slice(0, MAX_LEN);
+window.selectUser = function(user) {
 
-    if (!text) {
-      alert("Please write a message before sending!");
-      return;
-    }
-
-    submitBtn.disabled = true;
-
-    try {
-      const res = await fetch(REST_ENDPOINT, {
-        method: "POST",
-        headers: getHeaders("return=minimal"),
-        body: JSON.stringify([{
-          sender_name: currentUser,
-          text: text,
-          created_at: new Date().toISOString()
-        }])
-      });
-
-      if (res.ok) {
-        msgInput.value = '';
-        charCount.innerText = `0 / ${MAX_LEN}`;
-        await loadMessages();
-      } else {
-        alert("Unable to send message right now.");
-      }
-    } catch (err) {
-      alert("Network error while sending message.");
-    } finally {
-      submitBtn.disabled = false;
-    }
-  };
-
-  window.deleteMessage = async function(id) {
-    try {
-      const res = await fetch(`${REST_ENDPOINT}?id=eq.${encodeURIComponent(id)}`, {
-        method: "DELETE",
-        headers: getHeaders("return=minimal")
-      });
-      if (res.ok) {
-        await loadMessages();
-      }
-    } catch {}
-  };
-
-  msgInput.addEventListener('input', () => {
-    if (msgInput.value.length > MAX_LEN) {
-      msgInput.value = msgInput.value.slice(0, MAX_LEN);
-    }
-    charCount.innerText = `${msgInput.value.length} / ${MAX_LEN}`;
-  });
+  currentUser = user;
 
   try {
-    const savedName = localStorage.getItem(NAME_KEY);
-    if (savedName && (savedName === "Rawan" || savedName === "Maya")) {
-      currentUser = savedName;
-    }
+    localStorage.setItem(NAME_KEY, currentUser);
   } catch {}
 
-  setInterval(loadMessages, 10000);
-
   updateStatusUI();
-  recordVisit().then(loadMessages);
+  renderMessages();
+};
+
+window.toggleCustomStatus = function() {
+
+  const willOpen = !customStatusRow.classList.contains('open');
+
+  customStatusRow.classList.toggle('open', willOpen);
+  typeStatusBtn.classList.toggle('active', willOpen);
+
+  if (willOpen) customStatusInput.focus();
+};
+
+window.submitCustomStatus = async function() {
+
+  const typed = customStatusInput.value.trim().replace(/:/g, '').slice(0, 40);
+
+  if (!typed) {
+    customStatusInput.focus();
+    return;
+  }
+
+  await updateStatus(typed);
+
+  customStatusInput.value = '';
+  customStatusRow.classList.remove('open');
+  typeStatusBtn.classList.remove('active');
+};
+
+customStatusInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    submitCustomStatus();
+  }
+});
+
+window.updateStatus = async function(status) {
+
+  const textToSet = status === 'Available' ? '' : status;
+
+  const statusMessage = textToSet
+    ? `__STATUS__:${currentUser}:${textToSet}`
+    : `__STATUS_CLEAR__:${currentUser}`;
+
+  try {
+    const res = await fetch(REST_ENDPOINT, {
+      method: "POST",
+      headers: getHeaders("return=minimal"),
+      body: JSON.stringify([{
+        sender_name: "SYSTEM",
+        text: statusMessage,
+        created_at: new Date().toISOString()
+      }])
+    });
+
+    if (res.ok) await loadMessages();
+    else alert("Unable to update status.");
+  } catch {
+    alert("Network error while updating status.");
+  }
+};
+
+// VISITOR NAME FEATURE
+
+async function recordVisit() {
+
+  if (visitLogged) return;
+  visitLogged = true;
+
+  let visitorName = "";
+
+  try {
+    visitorName = localStorage.getItem(VISITOR_NAME_KEY) || "";
+  } catch {}
+
+  visitorName = prompt(
+    "Welcome to Rawan & Maya's website! 💗\n\nWhat's your name?"
+  )?.trim() || visitorName || "Anonymous";
+
+  if (visitorName.length > 60) {
+    visitorName = visitorName.slice(0, 60);
+  }
+
+  try {
+    localStorage.setItem(VISITOR_NAME_KEY, visitorName);
+  } catch {}
+
+  const nowIso = new Date().toISOString();
+
+  try {
+    const res = await fetch(REST_ENDPOINT, {
+      method: "POST",
+      headers: getHeaders("return=minimal"),
+      body: JSON.stringify([{
+        sender_name: "SYSTEM",
+        text: `${VISIT_PREFIX}${encodeURIComponent(visitorName)}|${nowIso}`,
+        created_at: nowIso
+      }])
+    });
+
+    if (res.ok) await loadMessages();
+  } catch (err) {
+    console.error("Visit recording failed:", err);
+  }
+}
+
+function formatVisitTime(isoOrDate) {
+
+  const d = new Date(isoOrDate);
+
+  if (isNaN(d.getTime())) return String(isoOrDate);
+
+  return d.toLocaleString([], {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+// DISPLAY VISITORS
+
+function renderVisits() {
+
+  if (!secretUnlocked) return;
+
+  document.getElementById('visit-count-label').innerText =
+    `Visitors (${cachedVisits.length})`;
+
+  if (!cachedVisits.length) {
+    visitFeed.innerHTML =
+      `<div class="empty-feed">No visits yet.</div>`;
+    return;
+  }
+
+  visitFeed.innerHTML = cachedVisits.map((v, idx) => {
+
+    return `
+      <div class="visit-item">
+        <span class="visit-name">
+          #${cachedVisits.length - idx} · ${escapeHTML(v.name)}
+        </span>
+        <span class="visit-time">
+          ${escapeHTML(formatVisitTime(v.time))}
+        </span>
+      </div>
+    `;
+
+  }).join('');
+}
+
+function canDelete(msg) {
+
+  const active = currentUser.toLowerCase();
+  const author = (msg.sender_name || msg.sender || "").trim().toLowerCase();
+
+  return Boolean(active && author && active === author);
+}
+
+// DISPLAY MESSAGES AND VISITORS
+
+function renderMessages() {
+
+  let latestRawanStatus = "Available";
+  let latestMayaStatus = "Available";
+
+  const displayList = [];
+  const visitList = [];
+
+  for (let i = cachedMessages.length - 1; i >= 0; i--) {
+
+    const m = cachedMessages[i];
+    const text = m.text || "";
+
+    if (text.startsWith("__STATUS__:")) {
+
+      const parts = text.split(":");
+      const customText = parts.slice(2).join(":");
+
+      const normalizedStatus =
+        customText === "Sleep" ? "Asleep" : customText;
+
+      if (parts[1] === "Rawan") latestRawanStatus = normalizedStatus || "Available";
+      if (parts[1] === "Maya") latestMayaStatus = normalizedStatus || "Available";
+
+    } else if (text.startsWith("__STATUS_CLEAR__:")) {
+
+      const parts = text.split(":");
+
+      if (parts[1] === "Rawan") latestRawanStatus = "Available";
+      if (parts[1] === "Maya") latestMayaStatus = "Available";
+
+    } else if (text.startsWith(VISIT_PREFIX)) {
+
+      const data = text.slice(VISIT_PREFIX.length);
+      const parts = data.split("|");
+
+      let visitorName = "Unknown visitor";
+      let visitTime = m.created_at;
+
+      if (parts.length >= 2) {
+
+        try {
+          visitorName = decodeURIComponent(parts[0]);
+        } catch {}
+
+        visitTime = parts[1] || m.created_at;
+
+      } else {
+
+        // Old visit records
+        visitTime = data || m.created_at;
+      }
+
+      visitList.unshift({
+        id: m.id,
+        name: visitorName,
+        time: visitTime
+      });
+
+    } else {
+
+      displayList.unshift(m);
+    }
+  }
+
+  cachedVisits = visitList;
+
+  updateStatusUI(latestRawanStatus, latestMayaStatus);
+  renderVisits();
+
+  if (!displayList.length) {
+    feed.innerHTML = `<div class="empty-feed">No messages yet.</div>`;
+    return;
+  }
+
+  feed.innerHTML = displayList.map(m => {
+
+    const sender = escapeHTML(m.sender_name || m.sender || "Anonymous");
+    const text = escapeHTML(m.text || "");
+
+    const timeStr = m.created_at
+      ? new Date(m.created_at).toLocaleString([], {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        })
+      : (m.timestamp || "Just now");
+
+    return `
+      <div class="msg-box">
+        <div class="msg-header">
+          <span>${sender}</span>
+          <div>
+            <span class="msg-time">${escapeHTML(timeStr)}</span>
+            ${canDelete(m)
+              ? `<button class="del-btn" onclick="deleteMessage('${encodeURIComponent(m.id)}')">×</button>`
+              : ''}
+          </div>
+        </div>
+        <div class="msg-text">${text}</div>
+      </div>
+    `;
+
+  }).join('');
+}
+
+async function loadMessages() {
+
+  try {
+
+    const res = await fetch(
+      `${REST_ENDPOINT}?select=id,sender_name,text,created_at&order=created_at.desc`,
+      { headers: getHeaders() }
+    );
+
+    if (!res.ok) {
+      throw new Error("Could not load messages");
+    }
+
+    const data = await res.json();
+
+    if (Array.isArray(data)) {
+      cachedMessages = data;
+      renderMessages();
+    }
+
+  } catch (err) {
+
+    console.error(err);
+
+    if (!cachedMessages.length) {
+      feed.innerHTML =
+        `<div class="empty-feed">Unable to load messages. Please try again.</div>`;
+    }
+  }
+}
+
+// SEND MESSAGE
+
+window.sendMessage = async function() {
+
+  const text = msgInput.value.trim().slice(0, MAX_LEN);
+
+  if (!text) {
+    alert("Please write a message before sending!");
+    return;
+  }
+
+  submitBtn.disabled = true;
+
+  try {
+
+    const res = await fetch(REST_ENDPOINT, {
+      method: "POST",
+      headers: getHeaders("return=minimal"),
+      body: JSON.stringify([{
+        sender_name: currentUser,
+        text: text,
+        created_at: new Date().toISOString()
+      }])
+    });
+
+    if (res.ok) {
+
+      msgInput.value = '';
+      charCount.innerText = `0 / ${MAX_LEN}`;
+
+      await loadMessages();
+
+    } else {
+
+      alert("Unable to send message right now.");
+    }
+
+  } catch {
+
+    alert("Network error while sending message.");
+
+  } finally {
+
+    submitBtn.disabled = false;
+  }
+};
+
+// DELETE MESSAGE
+
+window.deleteMessage = async function(id) {
+
+  try {
+
+    const res = await fetch(
+      `${REST_ENDPOINT}?id=eq.${encodeURIComponent(decodeURIComponent(id))}`,
+      {
+        method: "DELETE",
+        headers: getHeaders("return=minimal")
+      }
+    );
+
+    if (res.ok) await loadMessages();
+
+  } catch {
+    alert("Unable to delete message.");
+  }
+};
+
+// CHARACTER COUNTER
+
+msgInput.addEventListener('input', () => {
+
+  if (msgInput.value.length > MAX_LEN) {
+    msgInput.value = msgInput.value.slice(0, MAX_LEN);
+  }
+
+  charCount.innerText = `${msgInput.value.length} / ${MAX_LEN}`;
+});
+
+// RESTORE SELECTED USER
+
+try {
+
+  const savedName = localStorage.getItem(NAME_KEY);
+
+  if (savedName === "Rawan" || savedName === "Maya") {
+    currentUser = savedName;
+  }
+
+} catch {}
+
+// INITIALIZE WEBSITE
+
+updateStatusUI();
+loadMessages();
+recordVisit();
+
+// REFRESH SHARED DATA EVERY 10 SECONDS
+
+setInterval(loadMessages, 10000);
+
 </script>
 
 </body>
