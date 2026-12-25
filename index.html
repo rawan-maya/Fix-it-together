@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,6 +19,91 @@ body {
   justify-content: center;
   padding: 20px 12px 36px;
   min-height: 100vh;
+}
+
+/* Shutdown Blur Overlay */
+.shutdown-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(255, 209, 220, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+body.is-shutdown .shutdown-overlay {
+  display: flex;
+}
+
+body.is-shutdown .card,
+body.is-shutdown .record-toast {
+  filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.shutdown-box {
+  background: #ffffff;
+  border: 1px solid #ffccd5;
+  border-radius: 20px;
+  padding: 24px 20px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+}
+
+.shutdown-badge {
+  display: inline-block;
+  background: #ffe4e8;
+  color: #d81b60;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.shutdown-title {
+  color: #ff4d6d;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.shutdown-text {
+  color: #666;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.record-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-140%);
+  background: #ffffff;
+  color: #d81b60;
+  border: 1px solid #ffccd5;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.record-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
 }
 
 .card {
@@ -321,7 +405,19 @@ textarea {
 </style>
 </head>
 
-<body>
+<body class="is-shutdown">
+
+<div class="shutdown-overlay" id="shutdown-overlay" role="dialog" aria-modal="true">
+  <div class="shutdown-box">
+    <div class="shutdown-badge">R &amp; M</div>
+    <div class="shutdown-title">The website has been shut down.</div>
+    <p class="shutdown-text">This page is no longer available right now.</p>
+  </div>
+</div>
+
+<div class="record-toast" id="record-toast" role="status" aria-live="polite">
+  This website has been recorded.
+</div>
 
 <div class="card">
 
@@ -415,6 +511,8 @@ Made by Rawan <span class="secret-dot" onclick="toggleSecretPanel()">·</span>
 </div>
 
 <script>
+const SHUTDOWN_MODE = true;
+document.body.classList.toggle("is-shutdown", SHUTDOWN_MODE);
 
 const SUPABASE_URL = "https://mtwnfwtvjwqxwbrzqkaf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-vjqX3mbnKuLQgFLFA1EcQ_WI2CWMhL";
@@ -433,6 +531,7 @@ let cachedVisits = [];
 let visitLogged = false;
 let secretUnlocked = false;
 
+const recordToast = document.getElementById('record-toast');
 const msgInput = document.getElementById('message');
 const charCount = document.getElementById('char-count');
 const submitBtn = document.getElementById('submit-btn');
@@ -448,6 +547,16 @@ const secretAuth = document.getElementById('secret-auth');
 const secretVisitsView = document.getElementById('secret-visits-view');
 const secretPassInput = document.getElementById('secret-pass-input');
 const secretErr = document.getElementById('secret-err');
+
+function showRecordedNotice(message = "This website has been recorded.") {
+  if (SHUTDOWN_MODE) return;
+  recordToast.innerText = message;
+  recordToast.classList.add('show');
+  clearTimeout(window.__recordToastTimer);
+  window.__recordToastTimer = setTimeout(() => {
+    recordToast.classList.remove('show');
+  }, 4000);
+}
 
 function getHeaders(prefer = "") {
   const h = {
@@ -603,12 +712,12 @@ window.updateStatus = async function(status) {
   }
 };
 
-// VISITOR NAME FEATURE
-
 async function recordVisit() {
 
-  if (visitLogged) return;
+  if (SHUTDOWN_MODE || visitLogged) return;
   visitLogged = true;
+
+  showRecordedNotice("This website has been recorded.");
 
   let visitorName = "";
 
@@ -617,7 +726,7 @@ async function recordVisit() {
   } catch {}
 
   visitorName = prompt(
-    "Welcome to Rawan & Maya's website! 💗\n\ The system wants your name"
+    "This website has been recorded.\n\nWelcome to Rawan & Maya's website! 💗\nThe system wants your name"
   )?.trim() || visitorName || "Anonymous";
 
   if (visitorName.length > 60) {
@@ -662,8 +771,6 @@ function formatVisitTime(isoOrDate) {
   });
 }
 
-// DISPLAY VISITORS
-
 function renderVisits() {
 
   if (!secretUnlocked) return;
@@ -700,8 +807,6 @@ function canDelete(msg) {
 
   return Boolean(active && author && active === author);
 }
-
-// DISPLAY MESSAGES AND VISITORS
 
 function renderMessages() {
 
@@ -752,7 +857,6 @@ function renderMessages() {
 
       } else {
 
-        // Old visit records
         visitTime = data || m.created_at;
       }
 
@@ -803,146 +907,4 @@ function renderMessages() {
               : ''}
           </div>
         </div>
-        <div class="msg-text">${text}</div>
-      </div>
-    `;
-
-  }).join('');
-}
-
-async function loadMessages() {
-
-  try {
-
-    const res = await fetch(
-      `${REST_ENDPOINT}?select=id,sender_name,text,created_at&order=created_at.desc`,
-      { headers: getHeaders() }
-    );
-
-    if (!res.ok) {
-      throw new Error("Could not load messages");
-    }
-
-    const data = await res.json();
-
-    if (Array.isArray(data)) {
-      cachedMessages = data;
-      renderMessages();
-    }
-
-  } catch (err) {
-
-    console.error(err);
-
-    if (!cachedMessages.length) {
-      feed.innerHTML =
-        `<div class="empty-feed">Unable to load messages. Please try again.</div>`;
-    }
-  }
-}
-
-// SEND MESSAGE
-
-window.sendMessage = async function() {
-
-  const text = msgInput.value.trim().slice(0, MAX_LEN);
-
-  if (!text) {
-    alert("Please write a message before sending!");
-    return;
-  }
-
-  submitBtn.disabled = true;
-
-  try {
-
-    const res = await fetch(REST_ENDPOINT, {
-      method: "POST",
-      headers: getHeaders("return=minimal"),
-      body: JSON.stringify([{
-        sender_name: currentUser,
-        text: text,
-        created_at: new Date().toISOString()
-      }])
-    });
-
-    if (res.ok) {
-
-      msgInput.value = '';
-      charCount.innerText = `0 / ${MAX_LEN}`;
-
-      await loadMessages();
-
-    } else {
-
-      alert("Unable to send message right now.");
-    }
-
-  } catch {
-
-    alert("Network error while sending message.");
-
-  } finally {
-
-    submitBtn.disabled = false;
-  }
-};
-
-// DELETE MESSAGE
-
-window.deleteMessage = async function(id) {
-
-  try {
-
-    const res = await fetch(
-      `${REST_ENDPOINT}?id=eq.${encodeURIComponent(decodeURIComponent(id))}`,
-      {
-        method: "DELETE",
-        headers: getHeaders("return=minimal")
-      }
-    );
-
-    if (res.ok) await loadMessages();
-
-  } catch {
-    alert("Unable to delete message.");
-  }
-};
-
-// CHARACTER COUNTER
-
-msgInput.addEventListener('input', () => {
-
-  if (msgInput.value.length > MAX_LEN) {
-    msgInput.value = msgInput.value.slice(0, MAX_LEN);
-  }
-
-  charCount.innerText = `${msgInput.value.length} / ${MAX_LEN}`;
-});
-
-// RESTORE SELECTED USER
-
-try {
-
-  const savedName = localStorage.getItem(NAME_KEY);
-
-  if (savedName === "Rawan" || savedName === "Maya") {
-    currentUser = savedName;
-  }
-
-} catch {}
-
-// INITIALIZE WEBSITE
-
-updateStatusUI();
-loadMessages();
-recordVisit();
-
-// REFRESH SHARED DATA EVERY 10 SECONDS
-
-setInterval(loadMessages, 10000);
-
-</script>
-
-</body>
-</html>
+  
